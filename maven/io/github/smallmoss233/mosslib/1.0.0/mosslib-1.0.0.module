@@ -27,11 +27,11 @@
         {
           "name": "mosslib-1.0.0.jar",
           "url": "mosslib-1.0.0.jar",
-          "size": 114093,
-          "sha512": "9f6cbe73a58c7ef386088209d9e524c96be4c81242d195a222e2943c41f7713b3aa2b4c22fc9cc3e1154ce4c129b31c761795244009c055847cb4ca0b150dc32",
-          "sha256": "6d6cdb0a4bf3496ec4badcbe667c80faf1d46a4aa39c0d38673732b874fcad8a",
-          "sha1": "0e643b28759f81d1b082ca9e2b39c640acf73e58",
-          "md5": "c655fb2b7533ea0877dbc18efae0b2b6"
+          "size": 115231,
+          "sha512": "d859023a4056475d80a9a01d93886a1c37e7b93a985d0ba975b2f3c34031a0c6f3a9cbe235bff3f566df5f310ed812383b13b0da913a2bcac8c991c702c74d3e",
+          "sha256": "db67e60f74bbe7373fca010f134de4715860ac9726cbe0a9988befaf092e0e07",
+          "sha1": "16bcaafe6e4a0ce82cac0236be0bade31f27fd2c",
+          "md5": "5d52defedf4ed9de0e04d8a229f7794e"
         }
       ]
     },
@@ -64,11 +64,11 @@
         {
           "name": "mosslib-1.0.0.jar",
           "url": "mosslib-1.0.0.jar",
-          "size": 114093,
-          "sha512": "9f6cbe73a58c7ef386088209d9e524c96be4c81242d195a222e2943c41f7713b3aa2b4c22fc9cc3e1154ce4c129b31c761795244009c055847cb4ca0b150dc32",
-          "sha256": "6d6cdb0a4bf3496ec4badcbe667c80faf1d46a4aa39c0d38673732b874fcad8a",
-          "sha1": "0e643b28759f81d1b082ca9e2b39c640acf73e58",
-          "md5": "c655fb2b7533ea0877dbc18efae0b2b6"
+          "size": 115231,
+          "sha512": "d859023a4056475d80a9a01d93886a1c37e7b93a985d0ba975b2f3c34031a0c6f3a9cbe235bff3f566df5f310ed812383b13b0da913a2bcac8c991c702c74d3e",
+          "sha256": "db67e60f74bbe7373fca010f134de4715860ac9726cbe0a9988befaf092e0e07",
+          "sha1": "16bcaafe6e4a0ce82cac0236be0bade31f27fd2c",
+          "md5": "5d52defedf4ed9de0e04d8a229f7794e"
         }
       ]
     },
@@ -84,11 +84,11 @@
         {
           "name": "mosslib-1.0.0-sources.jar",
           "url": "mosslib-1.0.0-sources.jar",
-          "size": 73592,
-          "sha512": "a83c80fec7a66d5222cbc0373561152cbf146e4dcafc7db737d2505e74aa81aa3c9475bdad1e671c79b54fe45e060e5da539d630794a65f941c3198289c49971",
-          "sha256": "fe2bc9858ca5cac479597e587f7a3378347ca227f57557b60f9a89f0db153914",
-          "sha1": "3662f325ec45d60e57a45d20d93c01b410efff88",
-          "md5": "b57bc71d23f2b1a98e3096b61a9c049b"
+          "size": 74682,
+          "sha512": "df0c4e4c6856da9e5f631251e18d9e1ce842fbe9380892248229296bd690aae567c4e296ac0f6785045e9b3f0232d4abc1f2cc27526c094d9d8cc7eafba1037f",
+          "sha256": "fb914b66435ade13d347411fc21eb66c21bd015edb5ef1ad8974fdb0986cd19c",
+          "sha1": "fc76e1b38f0e91d86732bb0d23747ab94257cdad",
+          "md5": "ef5cd90d65f6b930a03e1b601142a0f3"
         }
       ]
     }
