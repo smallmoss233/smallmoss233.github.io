@@ -1,0 +1,1 @@
+powershell -ExecutionPolicy Bypass -File gen-maven-index.ps1
