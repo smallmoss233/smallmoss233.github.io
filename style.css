@@ -344,7 +344,8 @@ a { color: var(--accent); text-decoration: none; }
 .maven-desc { color: var(--text-dim); font-size: .9rem; margin-top: 4px; }
 .maven-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .maven-url {
-  flex: 1; min-width: 240px;
+  flex: 1;
+  min-width: min(240px, 100%);   /* 容器比 240 还窄时（手机面板内 ~211px）取满宽，不再冲出面板 */
   display: block;
   font-family: var(--font-mono);
   font-size: .88rem;
@@ -451,7 +452,6 @@ footer p:last-child { color: var(--text-dim); font-size: .85rem; margin-top: 6px
   .lang-zone { left: 5px; right: auto; width: 46px; bottom: 12px; }
   #lang-switcher, #lang-switcher-btns { width: 100%; }
   .lang-btn { padding: 6px 2px; font-size: .7rem; }
-
   /* "往下看"让位给左下角的语言按钮，挪到 Hero 右下 */
   .scroll-hint { left: auto; right: 0; }
 }
@@ -464,6 +464,10 @@ footer p:last-child { color: var(--text-dim); font-size: .85rem; margin-top: 6px
   .content { padding-left: 12px; padding-right: 12px; }
   .section { padding: 28px 16px; margin-bottom: 16px; }
   .section > h2 { font-size: 1.9rem; }
+  /* 内层面板内边距也收一点，URL 框能多拿到 16px */
+  .github-stats, .recent-commits, .maven-panel, .name-origin { padding: 16px; }
+  /* URL 换行显示，不做横向滚动（触屏一滑就把它滚到中间，开头被截掉） */
+  .maven-url { white-space: normal; word-break: break-all; overflow-x: visible; }
   /* 联系行给账号多留空间，减少换行 */
   .contact-item { gap: 10px; }
   .contact-name { min-width: 64px; }
@@ -472,6 +476,23 @@ footer p:last-child { color: var(--text-dim); font-size: .85rem; margin-top: 6px
 @media (max-width: 400px) {
   .nav-link { padding: 8px; }
   .commit-repo { display: none; }   /* 提交记录：给消息让位 */
+}
+
+/* ---- 触屏：没有真正的 hover，别让点击后的高亮卡住 ---- */
+@media (hover: none) {
+  .nav-brand:hover { transform: none; }
+  .nav-link:hover { background: transparent; box-shadow: none; }
+  .nav-link:hover .nav-icon { text-shadow: none; }
+  .scroll-hint:hover { text-shadow: none; }
+  .about-card:hover, .work-card:hover, .contact-item:hover {
+    border-color: var(--border);
+    background: var(--bg);
+    transform: none;
+    box-shadow: none;
+  }
+  .commit-item:hover { background: transparent; }
+  .maven-url:hover { border-color: var(--border); background: var(--surface); box-shadow: none; }
+  .copy-btn:hover { box-shadow: none; }
 }
 
 /* ---- 动效偏好 ---- */
