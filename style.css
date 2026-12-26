@@ -86,6 +86,7 @@ a { color: var(--accent); text-decoration: none; }
   font-family: var(--font-title);
   font-size: 1.5rem;
   letter-spacing: 4px;
+  white-space: nowrap;
   color: var(--accent);
   text-shadow: 0 0 14px rgba(9, 105, 218, 0.35);
   transition: text-shadow .25s, transform .25s;
@@ -120,6 +121,7 @@ a { color: var(--accent); text-decoration: none; }
   padding: 5px 12px;
   font-size: .82rem;
   text-align: center;
+  white-space: nowrap;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface);
@@ -201,6 +203,10 @@ a { color: var(--accent); text-decoration: none; }
   padding: 40px 0 56px;
   scroll-snap-align: start;
   scroll-margin-top: var(--nav-h);
+}
+/* 手机地址栏会吃掉底部一截：用 svh 保证"往下看"不被盖住（老浏览器退回上面的 vh） */
+@supports (height: 100svh) {
+  .hero { min-height: calc(100svh - var(--nav-h)); }
 }
 .pixel-title-wrap { max-width: 760px; }
 /* 大标题下方一层柔和蓝投影，让它"浮"起来 */
@@ -435,12 +441,19 @@ footer p:last-child { color: var(--text-dim); font-size: .85rem; margin-top: 6px
 @media (max-width: 900px) {
   body { padding-left: 56px; }
   .nav-links { width: 56px; padding: 10px 6px; }
-  .nav-brand { top: 12px; font-size: 1.2rem; letter-spacing: 2px; }
+  /* 字标缩到条内（字体回退时 "MOSS" 比条宽，会压到光边和卡片上） */
+  .nav-brand { top: 12px; font-size: .95rem; letter-spacing: .5px; padding-left: 1px; }
   .nav-link { justify-content: center; padding: 8px 4px; }
   .nav-text { display: none; }
   .scroll-rail { display: none; }
   .content { padding-left: 16px; padding-right: 16px; }
-  .lang-btn { padding: 4px 8px; font-size: .75rem; }
+  /* 语言按钮收进图标条：定宽 46px（56 - 2×5），只占条内 */
+  .lang-zone { left: 5px; right: auto; width: 46px; bottom: 12px; }
+  #lang-switcher, #lang-switcher-btns { width: 100%; }
+  .lang-btn { padding: 6px 2px; font-size: .7rem; }
+
+  /* "往下看"让位给左下角的语言按钮，挪到 Hero 右下 */
+  .scroll-hint { left: auto; right: 0; }
 }
 
 @media (max-width: 700px) {
@@ -448,12 +461,17 @@ footer p:last-child { color: var(--text-dim); font-size: .85rem; margin-top: 6px
   .works-grid { grid-template-columns: 1fr; }
   .work-card.wide { flex-direction: column; align-items: flex-start; }
   .work-card.wide .work-stats { margin-left: 0; }
-  .section { padding: 32px 20px; margin-bottom: 16px; }
+  .content { padding-left: 12px; padding-right: 12px; }
+  .section { padding: 28px 16px; margin-bottom: 16px; }
   .section > h2 { font-size: 1.9rem; }
+  /* 联系行给账号多留空间，减少换行 */
+  .contact-item { gap: 10px; }
+  .contact-name { min-width: 64px; }
 }
 
 @media (max-width: 400px) {
   .nav-link { padding: 8px; }
+  .commit-repo { display: none; }   /* 提交记录：给消息让位 */
 }
 
 /* ---- 动效偏好 ---- */
