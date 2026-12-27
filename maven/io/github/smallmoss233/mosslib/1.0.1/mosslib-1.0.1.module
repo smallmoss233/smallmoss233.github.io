@@ -1,0 +1,96 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.smallmoss233",
+    "module": "mosslib",
+    "version": "1.0.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "mosslib-1.0.1.jar",
+          "url": "mosslib-1.0.1.jar",
+          "size": 145727,
+          "sha512": "c79d7bbd9c9917c0bfbc88db3e9aec299d0068e50bfc344cfa7930c4ace180e9610f7d8c1cfbabfdec489747f017735ebce77c78ef5f18d94a73e803f33ee123",
+          "sha256": "2441176ad56daee539f927fea18dd13dcb560456fc0e2b7be05d37ed8ea378db",
+          "sha1": "e584f86e6841b2987f691ec70b9d5d8c98dd8eea",
+          "md5": "6feee3f4e2e57792a4e8cc5280e02605"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.fabricmc",
+          "module": "fabric-loader",
+          "version": {
+            "requires": "0.20.1"
+          }
+        },
+        {
+          "group": "net.fabricmc.fabric-api",
+          "module": "fabric-api",
+          "version": {
+            "requires": "0.170.0+26.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "mosslib-1.0.1.jar",
+          "url": "mosslib-1.0.1.jar",
+          "size": 145727,
+          "sha512": "c79d7bbd9c9917c0bfbc88db3e9aec299d0068e50bfc344cfa7930c4ace180e9610f7d8c1cfbabfdec489747f017735ebce77c78ef5f18d94a73e803f33ee123",
+          "sha256": "2441176ad56daee539f927fea18dd13dcb560456fc0e2b7be05d37ed8ea378db",
+          "sha1": "e584f86e6841b2987f691ec70b9d5d8c98dd8eea",
+          "md5": "6feee3f4e2e57792a4e8cc5280e02605"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "mosslib-1.0.1-sources.jar",
+          "url": "mosslib-1.0.1-sources.jar",
+          "size": 83068,
+          "sha512": "e64adae09a428c47ad0b32409474201cfa5d5e028624215b6398c29abf3d0645d346cc5227c84e78a53040f4722bf3a28c5f21ad131cbfa2b134a09f254d522a",
+          "sha256": "20bd7a8c2b7e515a217891c096e91dd7223a97fe346600db0b998b3293acf457",
+          "sha1": "c0192bfafcbded99dbafe2b4bcc7a769ba73f5ef",
+          "md5": "021c898e0ff54568f60d6f62c58b56bb"
+        }
+      ]
+    }
+  ]
+}
