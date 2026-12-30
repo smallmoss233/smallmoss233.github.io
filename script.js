@@ -1,200 +1,276 @@
-// ==================== 小站多语言（中英文） ====================
-// 每个键对应页面上带 data-i18n="key" 的元素，value 是 { zh: '...', en: '...' }
-// 同时也供 script.js 中 JS 生成的内容调用
-const I18N = {
-  // ---------- 页面标题 ----------
-title: { zh: 'Small Moss | Minecraft 模组开发者', en: 'Small Moss | Minecraft Mod Developer' },
+document.addEventListener('DOMContentLoaded', () => {
+  // ============ 多语言 + 主题初始化（自动匹配 + 手动切换） ============
+  const i18n = window.smI18n;
+  i18n.initLang();
+  i18n.renderLangSwitcher();
+  window.smTheme.initTheme();          // 头部内联脚本已先套过一次，这里正式初始化
+  window.smTheme.renderThemeSwitcher();
+  i18n.applyLang();                    // 主题按钮文案带 data-i18n，放最后一起翻
 
-  // ---------- 左侧边栏 ----------
-  nav_github: { zh: 'GitHub', en: 'GitHub' },
-  nav_bilibili: { zh: 'B站', en: 'Bilibili' },
-  nav_modrinth: { zh: 'Modrinth', en: 'Modrinth' },
-  nav_discord: { zh: 'Discord', en: 'Discord' },
-
-  // ---------- 进度线 ----------
-  side_home: { zh: '首页', en: 'Home' },
-  side_about: { zh: '关于', en: 'About' },
-  side_works: { zh: '作品', en: 'Works' },
-
-  // ---------- Hero ----------
-  hero_greeting: { zh: '你好，我是', en: 'Hello, I am' },
-  hero_subtitle: { zh: 'Minecraft 模组开发者 · 天体干预局组织的组长', en: 'Minecraft mod developer · Leader of the Celestial Intervention Agency' },
-  hero_scroll_hint: { zh: '往下看 ↓', en: 'Scroll ↓' },
-
-  // ---------- 关于（极简：一句做什么 + 国籍 + 年龄） ----------
-  about_title: { zh: '关于我', en: 'About Me' },
-  about_bio: { zh: 'Minecraft 模组开发者，写 Java、用 Fabric。', en: 'Minecraft mod developer working in Java on Fabric.' },
-  about_label_location: { zh: '位置', en: 'Location' },
-  about_value_location: { zh: '🇨🇳 中国', en: '🇨🇳 China' },
-  about_label_age: { zh: '年龄', en: 'Age' },
-  about_value_age: { zh: '17 岁 · 高三', en: '17 · Senior Year' },
-
-  // 名字来源
-  name_origin_quote: { zh: '550W 听起来不像是一个名字，<br>但是把它反过来，叫 MOSS，<br>中文直译名为<b>小苔藓</b>，听起来是不是可爱多了？', en: '“550W” doesn’t sound like a name,<br>but reversed, it’s MOSS,<br>literally translated as <b>Small Moss</b>, isn’t that cuter?' },
-  name_origin_source: { zh: '— 《流浪地球 2》· 550W / MOSS', en: '— The Wandering Earth 2 · 550W / MOSS' },
-  name_origin_note: { zh: '我的名字 <b>Small Moss</b>，正是取自这里。', en: 'My name <b>Small Moss</b> comes from right here.' },
-
-  // ---------- 联系（已并入"关于我"） ----------
-  contact_title: { zh: '联系', en: 'Contact' },
-  contact_github_title: { zh: 'GitHub', en: 'GitHub' },
-  contact_github_desc: { zh: '@smallmoss233', en: '@smallmoss233' },
-  contact_steam_title: { zh: 'Steam', en: 'Steam' },
-  contact_steam_desc: { zh: '/id/smallmoss233', en: '/id/smallmoss233' },
-  contact_bilibili_title: { zh: 'Bilibili', en: 'Bilibili' },
-  contact_bilibili_desc: { zh: '@SmallMoss', en: '@SmallMoss' },
-  contact_qq_title: { zh: 'QQ 群', en: 'QQ Group' },
-  contact_qq_desc: { zh: '群号：654700630', en: 'Group: 654700630' },
-  contact_discord_title: { zh: 'Discord', en: 'Discord' },
-  contact_discord_loading: { zh: '加载中…', en: 'Loading…' },
-  contact_discord_click: { zh: '点击加入', en: 'Click to join' },
-
-  // ---------- 作品 ----------
-  works_title: { zh: '我的作品', en: 'My Works' },
-  works_subtitle: { zh: '我的作品都是免费发布的，如果遇到付费二次分发，请联系我。', en: 'All my works are free. If you encounter paid redistribution, please contact me.' },
-  work_doctorm_name: { zh: 'DOCTOR M', en: 'DOCTOR M' },
-  work_doctorm_desc: { zh: 'AIT 扩展模组，让 AIT 变得更好更棒！', en: 'AIT extension mod, making AIT better and greater!' },
-  work_doctorm_stats_label: { zh: '下载', en: 'Downloads' },
-  work_eternal_name: { zh: '永恒的旅行', en: 'Eternal Travel' },
-  work_eternal_desc: { zh: '《神秘博士》主题的整合包系列', en: 'A Doctor Who–themed modpack series' },
-  work_eternal_stats_label: { zh: '暂无下载', en: 'No downloads yet' },
-  work_dmn_name: { zh: 'DOCTOR M-Next', en: 'DOCTOR M-Next' },
-  work_dmn_desc: { zh: 'DOCTOR M模组的下一代---DOCTOR M-Next ！', en: 'The next generation of the DOCTOR M module --- DOCTOR M-Next!' },
-  work_dmn_stats_label: { zh: '暂无下载', en: 'No downloads yet' },
-  work_ghostrunner_name: { zh: 'Ghostrunner', en: 'Ghostrunner' },
-  work_ghostrunner_desc: { zh: '以《幽灵行者》为主题的模组，快、狠、准。', en: 'A Ghostrunner-themed mod, fast, fierce, precise.' },
-  work_ghostrunner_stats_label: { zh: '暂无下载', en: 'No downloads yet' },
-  work_mosslib_name: { zh: 'MossLib', en: 'MossLib' },
-  work_mosslib_desc: { zh: '我的模组使用的前置 API 库，Ghostrunner 与 DOCTOR M-Next 都基于它。', en: 'Core API library for my mods — used by Ghostrunner and DOCTOR M-Next.' },
-  work_mosslib_stats_label: { zh: '开源协议', en: 'License' },
-  works_maven_title: { zh: 'Maven 仓库', en: 'Maven Repository' },
-  works_maven_desc: { zh: 'MossLib 等由这个仓库分发，在 Gradle 里直接引用即可。', en: 'MossLib and friends are distributed through this repository — reference it directly in Gradle.' },
-  works_maven_hint: { zh: '用法：在 build.gradle 的 repositories 里加上 maven { url = "上面的地址" }', en: 'Usage: add maven { url = "<url above>" } under repositories in build.gradle' },
-  works_copy: { zh: '复制', en: 'Copy' },
-  works_copied: { zh: '已复制 ✓', en: 'Copied ✓' },
-  works_github_stats: { zh: 'GitHub 活跃度', en: 'GitHub Activity' },
-  works_github_chart_alt: { zh: 'Small Moss 的 GitHub 贡献图', en: "Small Moss's GitHub contribution graph" },
-  works_recent_commits: { zh: '最近提交', en: 'Recent Commits' },
-  works_commit_loading: { zh: '加载中…', en: 'Loading…' },
-  works_commit_empty: { zh: '最近没有公开提交', en: 'No recent public commits' },
-  works_commit_error: { zh: '暂时无法加载提交记录', en: 'Unable to load commit records at the moment' },
-
-  // ---------- 页脚 ----------
-  footer_agency: { zh: 'CELESTIAL INTERVENTION AGENCY', en: 'CELESTIAL INTERVENTION AGENCY' },
-  footer_copyright: { zh: '© 2026 Small Moss', en: '© 2026 Small Moss' },
-
-  // ---------- 语言切换按钮 ----------
-  lang_zh: { zh: '中文', en: '中文' },
-  lang_en: { zh: 'English', en: 'English' },
-};
-
-// 当前语言：'zh' | 'en'
-let currentLang = 'zh';
-
-// 读取/保存用户语言偏好
-function getSavedLang() {
-  try {
-    const saved = localStorage.getItem('sm_lang');
-    if (saved === 'zh' || saved === 'en') return saved;
-  } catch (e) {}
-  return null;
-}
-
-// 根据浏览器语言自动匹配：中文环境用中文，其余用英文
-function detectBrowserLang() {
-  const lang = (navigator.language || navigator.userLanguage || 'zh-CN').toLowerCase();
-  return lang.startsWith('zh') ? 'zh' : 'en';
-}
-
-// 初始化语言：优先用户保存的选择，其次浏览器自动匹配，默认中文
-function initLang() {
-  const saved = getSavedLang();
-  currentLang = saved ? saved : detectBrowserLang();
-  return currentLang;
-}
-function getLang() { return currentLang; }
-
-// 切换语言并持久化
-function setLang(lang) {
-  if (lang !== 'zh' && lang !== 'en') return;
-  currentLang = lang;
-  try { localStorage.setItem('sm_lang', lang); } catch (e) {}
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  document.documentElement.setAttribute('data-lang', lang);
-  applyLang();
-  refreshLangSwitcher();
-  if (typeof window.__onLangChange === 'function') window.__onLangChange();
-}
-
-// 给带 data-i18n 的元素应用翻译
-function applyLang() {
-  const code = currentLang;
-
-  // 页面标题
-  const titleEl = document.querySelector('title');
-  if (titleEl && I18N.title) titleEl.textContent = I18N.title[code];
-
-  // 所有带 data-i18n 的普通元素
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    const entry = I18N[key];
-    if (!entry) return;
-    // 结构化导航项（icon + text 子节点）：只更新文本子节点，
-    // 避免整块 textContent 赋值把 <span> 结构抹掉（图标消失 / 手机端 nav-text 藏不住）
-    const textTarget = el.querySelector(':scope > .nav-text, :scope > .side-label');
-    if (textTarget) {
-      textTarget.textContent = entry[code];
-    } else {
-      el.textContent = entry[code];
-    }
-  });
-
-  // 带 data-i18n-html 的元素（可包含 <br> <b> 等 HTML）
-  document.querySelectorAll('[data-i18n-html]').forEach(el => {
-    const key = el.getAttribute('data-i18n-html');
-    const entry = I18N[key];
-    if (!entry) return;
-    el.innerHTML = entry[code];
-  });
-
-  // 语言切换按钮自身文本（由 renderLangSwitcher 单独处理，这里不覆盖）
-}
-
-function renderLangSwitcher() {
-  const navLinks = document.querySelector('.lang-zone');
-  if (!navLinks) return;
-  if (document.getElementById('lang-switcher-btns')) {
-    refreshLangSwitcher();
-    return;
+  // 从 i18n 字典取当前语言文本
+  function langText(key) {
+    const entry = window.smI18n.I18N[key];
+    if (!entry) return key;
+    const lang = window.smI18n.getLang();
+    return entry[lang] || entry.zh || key;
   }
-  const wrapper = document.createElement('div');
-  wrapper.id = 'lang-switcher';
-  const btnsContainer = document.createElement('div');
-  btnsContainer.id = 'lang-switcher-btns';
-  const makeBtn = (label, code, active) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'nav-link lang-btn' + (active ? ' active' : '');
-    btn.textContent = label;
-    btn.setAttribute('aria-label', '切换语言 / Switch language: ' + label);
-    btn.setAttribute('data-lang', code);
-    btn.addEventListener('click', () => setLang(code));
-    return btn;
-  };
-  btnsContainer.appendChild(makeBtn(I18N.lang_zh.zh, 'zh', currentLang === 'zh'));
-  btnsContainer.appendChild(makeBtn(I18N.lang_en.en, 'en', currentLang === 'en'));
-  wrapper.appendChild(btnsContainer);
-  navLinks.appendChild(wrapper);
-}
 
-// 刷新语言切换按钮的选中状态与文字
-function refreshLangSwitcher() {
-  document.querySelectorAll('#lang-switcher .lang-btn').forEach(btn => {
-    const code = btn.getAttribute('data-lang');
-    btn.classList.toggle('active', code === currentLang);
+  // ============ 板块滚动淡入淡出 ============
+  // 往下滚：上方板块离开视口顶部时淡出；往回滚：从上方回来时淡入。
+  // 只用 opacity 控制（不用 transform），避免干扰 getBoundingClientRect 和 scroll-snap。
+  const fadeSections = [...document.querySelectorAll('.hero, .section')];
+
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduceMotion = motionQuery.matches;
+  motionQuery.addEventListener?.('change', e => {
+    reduceMotion = e.matches;
+    updateSectionFade();
   });
-}
 
-// 对外暴露，供 script.js 调用
-window.smI18n = {
-  I18N, initLang, getLang, setLang, applyLang, renderLangSwitcher, refreshLangSwitcher,
-};
+  // 视口顶部 35% 为“上方淡出区”；视口底部 25% 为“下方淡入区”
+  const FADE_OUT_ZONE = 0.35;
+  const FADE_IN_ZONE = 0.25;
+  let fadeRafPending = false;
+
+  function updateSectionFade() {
+    if (reduceMotion) {
+      fadeSections.forEach(el => { el.style.opacity = ''; });
+      return;
+    }
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const topZone = vh * FADE_OUT_ZONE;
+    const bottomStart = vh * (1 - FADE_IN_ZONE);
+
+    for (const el of fadeSections) {
+      const rect = el.getBoundingClientRect();
+      let opacity = 1;
+
+      if (rect.top >= vh) {
+        // 完全在视口下方（还没滚到）
+        opacity = 0;
+      } else if (rect.bottom <= 0) {
+        // 完全滚出视口上方
+        opacity = 0;
+      } else {
+        // 底部进入顶部淡出区 → 淡出
+        if (rect.bottom < topZone) {
+          opacity = Math.min(opacity, Math.max(0, rect.bottom / topZone));
+        }
+        // 顶部进入底部淡入区 → 淡入
+        if (rect.top > bottomStart) {
+          opacity = Math.min(opacity, Math.max(0, (vh - rect.top) / (vh - bottomStart)));
+        }
+      }
+
+      el.style.opacity = opacity.toFixed(3);
+    }
+  }
+
+  function requestSectionFade() {
+    if (fadeRafPending) return;
+    fadeRafPending = true;
+    requestAnimationFrame(() => {
+      updateSectionFade();
+      fadeRafPending = false;
+    });
+  }
+
+  window.addEventListener('scroll', requestSectionFade, { passive: true });
+  window.addEventListener('resize', requestSectionFade);
+  window.addEventListener('load', requestSectionFade);
+  updateSectionFade();
+
+  // ============ 从 Modrinth API 获取下载量 ============
+  async function fetchModrinthDownloads() {
+    const elements = document.querySelectorAll('[data-modrinth-project]');
+    for (const el of elements) {
+      const projectId = el.getAttribute('data-modrinth-project');
+      if (!projectId) continue;
+      try {
+        const response = await fetch(`https://api.modrinth.com/v2/project/${projectId}`, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        el.textContent = data.downloads.toLocaleString('en-US');
+      } catch (error) {
+        console.warn(`无法获取 ${projectId} 的下载量:`, error);
+        el.textContent = 'N/A';
+      }
+    }
+  }
+  fetchModrinthDownloads();
+
+  // ============ 分段进度线：段变长，每段标签常显（当前放大变蓝） ============
+  const railTrack = document.querySelector('.rail-track');
+  const railSegs = [...document.querySelectorAll('.rail-seg')];
+  const railLabels = [...document.querySelectorAll('.rail-label')];
+  const SEG_LEN = 28, SEG_GAP = 6;
+  const railSections = [
+    { id: 'home' }, { id: 'about' }, { id: 'works' }
+  ].map(s => ({ ...s, el: document.getElementById(s.id) })).filter(s => s.el);
+  let railIndex = -1;
+
+  // 当前段高度会变，所有标签位置跟着重排（和段伸缩同步过渡）
+  function layoutRail(activeIndex) {
+    if (!railTrack) return;
+    const trackH = railTrack.clientHeight;
+    const activeH = trackH - (railSegs.length - 1) * (SEG_LEN + SEG_GAP);
+    let y = 0;
+    railSegs.forEach((seg, i) => {
+      const h = (i === activeIndex) ? activeH : SEG_LEN;
+      if (railLabels[i]) railLabels[i].style.top = (y + h / 2) + 'px';
+      y += h + SEG_GAP;
+    });
+  }
+  function updateRail() {
+    const probe = window.scrollY + window.innerHeight / 2;   // 视口中心所在板块
+    let index = 0;
+    for (let i = 0; i < railSections.length; i++) {
+      if (railSections[i].el.offsetTop <= probe) index = i;
+    }
+    if (index === railIndex) return;
+    railIndex = index;
+    const currentId = railSections[index] ? railSections[index].id : 'home';
+    railSegs.forEach(seg => seg.classList.toggle('active', seg.dataset.seg === currentId));
+    railLabels.forEach(l => l.classList.toggle('active', l.dataset.seg === currentId));
+    layoutRail(index);
+  }
+  window.addEventListener('scroll', updateRail, { passive: true });
+  window.addEventListener('resize', () => { railIndex = -1; updateRail(); });
+  updateRail();
+
+  // ============ Maven 仓库地址一键复制 ============
+  const copyBtn = document.getElementById('copy-maven');
+  const mavenUrl = document.getElementById('maven-url');
+  if (copyBtn && mavenUrl) {
+    copyBtn.addEventListener('click', async () => {
+      const text = mavenUrl.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        // 非安全上下文（如 file://）的兜底
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      copyBtn.classList.add('done');
+      copyBtn.textContent = langText('works_copied');
+      setTimeout(() => {
+        copyBtn.classList.remove('done');
+        copyBtn.textContent = langText('works_copy');
+      }, 1600);
+    });
+  }
+
+  // ============ 最近提交 ============
+  async function fetchRecentCommits() {
+    const list = document.getElementById('commit-list');
+    if (!list) return;
+    const username = 'smallmoss233';
+    const maxCommits = 10;
+    const CACHE_KEY = 'doctor_m_commits_cache';
+    const CACHE_TTL = 5 * 60 * 1000;
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && (Date.now() - cached.time < CACHE_TTL)) {
+        renderCommits(list, cached.commits);
+        return;
+      }
+    } catch (e) {}
+    try {
+      const reposRes = await fetch(
+        `https://api.github.com/users/${username}/repos?sort=updated&per_page=15`,
+        { headers: { 'Accept': 'application/vnd.github+json' } }
+      );
+      if (!reposRes.ok) throw new Error(`Repos HTTP ${reposRes.status}`);
+      const repos = await reposRes.json();
+      const ownRepos = repos.filter(r => !r.fork);
+      const allCommits = [];
+      const promises = ownRepos.slice(0, 8).map(async repo => {
+        try {
+          const res = await fetch(
+            `https://api.github.com/repos/${username}/${repo.name}/commits?author=${username}&per_page=10`,
+            { headers: { 'Accept': 'application/vnd.github+json' } }
+          );
+          if (!res.ok) return [];
+          const commits = await res.json();
+          return commits.map(c => ({
+            message: (c.commit.message || '').split('\n')[0],
+            sha: c.sha.substring(0, 7),
+            repo: repo.name,
+            url: c.html_url,
+            date: c.commit.author?.date || ''
+          }));
+        } catch (e) { return []; }
+      });
+      const results = await Promise.all(promises);
+      results.forEach(arr => allCommits.push(...arr));
+      allCommits.sort((a, b) => new Date(b.date) - new Date(a.date));
+      const top = allCommits.slice(0, maxCommits);
+      if (top.length === 0) {
+        list.innerHTML = `<div class="commit-empty">${langText('works_commit_empty')}</div>`;
+        return;
+      }
+      renderCommits(list, top);
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), commits: top }));
+      } catch (e) {}
+    } catch (err) {
+      console.error('获取提交失败:', err);
+      list.innerHTML = `<div class="commit-empty">${langText('works_commit_error')}</div>`;
+    }
+  }
+  function renderCommits(list, commits) {
+    list.innerHTML = commits.map(c => `
+      <a class="commit-item" href="${c.url}" target="_blank" rel="noopener">
+        <span class="commit-icon">◉</span>
+        <span class="commit-message" title="${escapeHtml(c.message)}">${escapeHtml(c.message)}</span>
+        <span class="commit-repo">${escapeHtml(c.repo)}</span>
+        <span class="commit-hash">${escapeHtml(c.sha)}</span>
+      </a>
+    `).join('');
+  }
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  fetchRecentCommits();
+});
+
+// ==================== Discord 在线人数 ====================
+const DISCORD_SERVER_ID = '1548521178006560831';
+const DISCORD_CACHE_KEY = 'cia_discord_cache';
+const DISCORD_CACHE_TTL = 5 * 60 * 1000;
+async function fetchDiscordStatus() {
+  const el = document.getElementById('discord-status');
+  if (!el || !DISCORD_SERVER_ID) return;
+  const lang = (typeof window.smI18n !== 'undefined' && window.smI18n.getLang) ? window.smI18n.getLang() : 'zh';
+  try {
+    const cached = JSON.parse(localStorage.getItem(DISCORD_CACHE_KEY) || 'null');
+    if (cached && cached.lang === lang && (Date.now() - cached.time < DISCORD_CACHE_TTL)) {
+      el.textContent = cached.text;
+      return;
+    }
+  } catch (e) {}
+  try {
+    const res = await fetch(`https://discord.com/api/guilds/${DISCORD_SERVER_ID}/widget.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const count = data.presence_count || 0;
+    const text = lang === 'en' ? `${count} online` : `${count} 人在线`;
+    el.textContent = text;
+    try {
+      localStorage.setItem(DISCORD_CACHE_KEY, JSON.stringify({ time: Date.now(), lang, text }));
+    } catch (e) {}
+  } catch (e) {
+    console.warn('无法获取 Discord 状态:', e);
+    el.textContent = lang === 'en' ? 'Click to join' : '点击加入';
+  }
+}
+document.addEventListener('DOMContentLoaded', fetchDiscordStatus);

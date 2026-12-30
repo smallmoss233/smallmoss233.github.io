@@ -3,10 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 页面支持亮暗两套：CSS 没到之前滚动条/表单控件也先按系统走 -->
+    <meta name="color-scheme" content="light dark">
     <title data-i18n="title">Small Moss | Minecraft 模组开发者</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="assets/favicon.jpg">
+    <!-- 首屏防闪：渲染前先套上手动保存的主题；没保存过就什么都不写，交给 CSS 跟随系统 -->
+    <script>
+        try {
+          var t = localStorage.getItem('sm_theme');
+          if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
     <script src="i18n.js"></script>
+    <script src="theme.js"></script>
 </head>
 <body>
 <!-- 左侧边栏：外部链接 -->
@@ -160,8 +170,8 @@
                     <img src="assets/icons/eternal_travel.png" alt="永恒的旅行">
                 </div>
                 <div class="work-info">
-                    <h3 data-i18n="work_eternal_name">永恒的旅行</h3>
-                    <p data-i18n="work_eternal_desc">《神秘博士》主题的整合包系列</p>
+                    <h3 data-i18n="work_eternal_name">永恒的旅行 [Eternal Travel]</h3>
+                    <p data-i18n="work_eternal_desc">筹划中的 DOCTOR M-Next 附属模组</p>
                 </div>
                 <div class="work-stats">
                     <span class="stat-downloads">--</span>
